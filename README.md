@@ -31,17 +31,24 @@ MEIS 是一个独立原创的、本地优先的进化层：技能发现、主动
 
 ## ✨ 它能做什么
 
-| 子系统 | 命令 | 说明 |
-|---|---|---|
-| 记忆 | `meis mem` | 场景/标签/置信度/过期/取代链/垃圾桶/真正遗忘，FTS5 检索 |
-| 技能提案 | `meis propose/verify/approve/install/rollback` | 暂存→独立验证→批准→原子安装→安全回滚 |
-| 主动学习 | `meis method` | 方法库计数，5 次使用+2 次改进才可升级技能 |
-| 犯错手册 | `meis playbook` / `meis incident` | 犯错即记，连续失败自动隔离，修复需对照验证 |
-| 复盘台账 | `meis review` | 改进/回归/资产/采纳判定 |
-| 技能发现 | `meis discover` | 搜索（关遥测）+ 安装前审计 + 来源固定 |
-| 整理 | `meis curate` | 只归档不删除，默认只碰 MEIS 管理的技能 |
-| 技能包管理 | `meis skills/fetch/lock` | 多来源获取、审计后批准安装、锁文件冻结校验、查更新/升级/卸载、多宿主同步 |
-| 健康检查 | `meis doctor` | 只读：完整性/账本链/FTS 对账/权限 |
+- 🧠 **记忆** · `meis mem`
+  场景/标签/置信度/过期/取代链/垃圾桶/真正遗忘，FTS5 检索
+- 📝 **技能提案** · `meis propose/verify/approve/install/rollback`
+  暂存→独立验证→批准→原子安装→安全回滚
+- 🌱 **主动学习** · `meis method`
+  方法库计数，5 次使用+2 次改进才可升级技能
+- 📕 **犯错手册** · `meis playbook` / `meis incident`
+  犯错即记，连续失败自动隔离，修复需对照验证
+- 🔁 **复盘台账** · `meis review`
+  改进/回归/资产/采纳判定
+- 🔍 **技能发现** · `meis discover`
+  搜索（关遥测）+ 安装前审计 + 来源固定
+- 🗂 **整理** · `meis curate`
+  只归档不删除，默认只碰 MEIS 管理的技能
+- 📦 **技能包管理** · `meis skills/fetch/lock`
+  多来源获取、审计后批准安装、锁文件冻结校验、查更新/升级/卸载、多宿主同步
+- 🩺 **健康检查** · `meis doctor`
+  只读：完整性/账本链/FTS 对账/权限
 
 ## 🚀 快速开始
 

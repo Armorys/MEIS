@@ -35,17 +35,24 @@ data lives in a local SQLite database, and nothing is sent to any external servi
 
 ## ✨ What it does
 
-| Subsystem | Command | Description |
-|---|---|---|
-| Memory | `meis mem` | Scenes / tags / confidence / expiry / supersede chains / trash / true forgetting, FTS5 search |
-| Skill proposals | `meis propose/verify/approve/install/rollback` | Stage → independent verification → approval → atomic install → safe rollback |
-| Proactive learning | `meis method` | Method library counters; a method needs 5 uses + 2 improvements before it can graduate into a skill |
-| Mistake playbook | `meis playbook` / `meis incident` | Record mistakes as they happen; repeated failures auto-quarantine; fixes require before/after verification |
-| Review ledger | `meis review` | Improvements / regressions / assets / adoption verdicts |
-| Skill discovery | `meis discover` | Search (telemetry off) + pre-install audit + source pinning |
-| Curation | `meis curate` | Archive only, never delete; by default touches only MEIS-managed skills |
-| Skill package management | `meis skills/fetch/lock` | Multi-source fetch, audit-then-approve install, lockfile freeze verification, update checks / upgrade / uninstall, multi-host sync |
-| Health check | `meis doctor` | Read-only: integrity / ledger chain / FTS reconciliation / permissions |
+- 🧠 **Memory** · `meis mem`
+  Scenes / tags / confidence / expiry / supersede chains / trash / true forgetting, FTS5 search
+- 📝 **Skill proposals** · `meis propose/verify/approve/install/rollback`
+  Stage → independent verification → approval → atomic install → safe rollback
+- 🌱 **Proactive learning** · `meis method`
+  Method library counters; a method needs 5 uses + 2 improvements before it can graduate into a skill
+- 📕 **Mistake playbook** · `meis playbook` / `meis incident`
+  Record mistakes as they happen; repeated failures auto-quarantine; fixes require before/after verification
+- 🔁 **Review ledger** · `meis review`
+  Improvements / regressions / assets / adoption verdicts
+- 🔍 **Skill discovery** · `meis discover`
+  Search (telemetry off) + pre-install audit + source pinning
+- 🗂 **Curation** · `meis curate`
+  Archive only, never delete; by default touches only MEIS-managed skills
+- 📦 **Skill package management** · `meis skills/fetch/lock`
+  Multi-source fetch, audit-then-approve install, lockfile freeze verification, update checks / upgrade / uninstall, multi-host sync
+- 🩺 **Health check** · `meis doctor`
+  Read-only: integrity / ledger chain / FTS reconciliation / permissions
 
 ## 🚀 Quick start
 
