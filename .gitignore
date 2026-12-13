@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+*.bak
+.meis/
+meis-backup-*/
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+.DS_Store
+.venv/

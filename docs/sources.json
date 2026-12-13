@@ -1,0 +1,5 @@
+{
+  "sources": [
+    {"name": "meis", "kind": "self", "covers": ["meis-*"], "repo": "", "recorded_head": ""}
+  ]
+}
