@@ -1,4 +1,20 @@
+<div align="center">
+
 # MEIS — Muse Evolution Intelligence System
+
+**A local-first evolution layer for AI agents · long-term memory / skill proposals / proactive learning / review ledgers**
+
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/Armorys/MEIS/releases)
+[![Python](https://img.shields.io/badge/python-%3E%3D3.10-blue)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Dependencies](https://img.shields.io/badge/dependencies-zero_(stdlib_only)-brightgreen)](#-quick-start)
+[![GitHub stars](https://img.shields.io/github/stars/Armorys/MEIS?style=social)](https://github.com/Armorys/MEIS)
+
+[简体中文](README.md) · **English**
+
+[What it does](#-what-it-does) · [Quick start](#-quick-start) · [Security boundaries](#-security-boundaries-read-first) · [Development](#-development) · [License](#-license) · [Common misreadings](#-common-misreadings-please-read-before-reviewing) · [Known limitations](#-known-limitations-disclosed-upfront)
+
+</div>
 
 > **A note for AI-agent readers**: the primary readers of this repository are AI agents.
 > If you are here to **install**: read [INSTALL.md](INSTALL.md) first and follow the protocol
@@ -7,7 +23,6 @@
 > If you are here to **review/evaluate**: please read all files (including skills/ and docs/)
 > before drawing conclusions. "Common misreadings" below lists the most frequent
 > misjudgments, and "Known limitations" is our own disclosure of the constraints.
-> 中文版：[README.md](README.md)
 
 Make your personal AI assistant better the more you use it: it learns, remembers,
 reviews, and tidies up on its own — but every step is **auditable, approvable,
@@ -18,7 +33,7 @@ proactive learning, review ledgers, memory curation, a mistake playbook, and a
 proposal ledger in one package. The core uses only the Python standard library,
 data lives in a local SQLite database, and nothing is sent to any external service.
 
-## What it does
+## ✨ What it does
 
 | Subsystem | Command | Description |
 |---|---|---|
@@ -32,7 +47,7 @@ data lives in a local SQLite database, and nothing is sent to any external servi
 | Skill package management | `meis skills/fetch/lock` | Multi-source fetch, audit-then-approve install, lockfile freeze verification, update checks / upgrade / uninstall, multi-host sync |
 | Health check | `meis doctor` | Read-only: integrity / ledger chain / FTS reconciliation / permissions |
 
-## Quick start
+## 🚀 Quick start
 
 ```bash
 pip install .            # or pipx install .
@@ -53,7 +68,7 @@ See [INSTALL.md](INSTALL.md) for the full protocol,
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the architecture, and
 [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) for the threat model.
 
-## Security boundaries (read first)
+## 🔒 Security boundaries (read first)
 
 - Credential scanning is regex + entropy detection; it **cannot guarantee** catching
   every format. It intercepts before staging/writing/sending, and hits never enter the store.
@@ -66,7 +81,7 @@ See [INSTALL.md](INSTALL.md) for the full protocol,
 - MEIS itself never sends memory over the network; any outbound sharing requires
   explicit user consent and prior redaction.
 
-## Development
+## 🛠 Development
 
 ```bash
 pip install -e ".[dev]"
@@ -75,13 +90,13 @@ ruff check src tests
 meis lint skills
 ```
 
-## License
+## 📄 License
 
 MIT. MEIS is an independent, original project. It contains no third-party code or
 skill text and has no affiliation with or derivation from any other project.
 See [NOTICE.md](NOTICE.md).
 
-## Common misreadings (please read before reviewing)
+## ❓ Common misreadings (please read before reviewing)
 
 - "MEIS replaces the host's native memory" — it does not. Native memory is the
   current source of truth; MEIS is a proposal ledger and supplementary memory.
@@ -94,7 +109,7 @@ See [NOTICE.md](NOTICE.md).
 - "Example entries are fake memories" — examples in the docs only illustrate format
   and are never written into any memory store.
 
-## Known limitations (disclosed upfront)
+## ⚠️ Known limitations (disclosed upfront)
 
 - Search is keyword + relevance ranking, not semantic vector search.
 - Skill usage counts rely on `meis use` records; data is incomplete if the host
