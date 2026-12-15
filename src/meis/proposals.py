@@ -21,7 +21,7 @@ from .config import load_config
 from .db import Store, atomic_write, default_skills_dir, now_iso, sha256_text
 from .errors import ConflictError, NotFoundError, SecretDetected, ValidationError
 from .security import classify_risk, scan_secrets
-from .text import jaccard, lint_skill, tokens
+from .text import jaccard, lint_skill, parse_frontmatter, tokens
 
 MAX_BODY = 200_000
 DUP_THRESHOLD = 0.6
@@ -74,6 +74,17 @@ class Proposals:
         if path.exists():
             return path.read_text(encoding="utf-8", errors="strict")
         return ""
+
+    def _is_pinned(self, name: str, current_body: str) -> bool:
+        """Same pin sources curation respects: frontmatter and managed_skills."""
+        if current_body:
+            fm, _ = parse_frontmatter(current_body)
+            if fm and str(fm.get("pinned", "")).lower() == "true":
+                return True
+        row = self.store.conn.execute(
+            "SELECT pinned FROM managed_skills WHERE name=?", (name,)
+        ).fetchone()
+        return bool(row and row[0])
 
     def get(self, pid: int) -> dict:
         row = self.store.conn.execute("SELECT * FROM proposals WHERE id=?", (pid,)).fetchone()
@@ -365,6 +376,12 @@ class Proposals:
         current_hash = sha256_text(current) if current else ""
         if current_hash != prop["base_hash"]:
             raise ConflictError("目标文件基线已变化，拒绝安装过期补丁；请重新提案")
+        name = validate_target(prop["target"])
+        if self._is_pinned(name, current):
+            raise ConflictError(
+                f"技能 {name} 已 pin，拒绝安装覆盖；先 unpin "
+                f"(meis pin {name} --unpin，或手动改 frontmatter 的 pinned）"
+            )
         path = self._target_path(prop["target"])
         atomic_write(path, prop["body"])
         installed_hash = sha256_text(path.read_text(encoding="utf-8"))
