@@ -8,7 +8,7 @@ skill discovery, and curation.
 | Subsystem | What it does |
 |---|---|
 | `mem` + scenes | Scene-classified memory with an invalidation lifecycle: mark, observe, trash, confirm, purge; deletion is never silent |
-| `propose` pipeline | Staged proposals, independent verification, user approval, atomic install and rollback; hash-chained ledger, base-hash stale checks, secret rejection at staging |
+| `propose` pipeline | Staged proposals, independent verification, user approval, atomic install and rollback; hash-chained ledger, base-hash stale checks, secret rejection at staging, install refused over a pinned skill |
 | `method` | Method library with use/improvement counters and a promotion gate (5 uses, 2 improvements) before a method may become a skill |
 | `playbook` + `incident` | Mistake capture, quarantine after repeated failure, repair verified by replay plus a control check |
 | `review` | Improvement log, regression checks, asset and adoption ledgers with effectiveness judgment dates |
