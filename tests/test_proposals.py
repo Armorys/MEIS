@@ -178,3 +178,33 @@ def test_diff(env):
     body = GOOD.format(name="alpha").replace("1. 检查输入", "1. 检查输入并记录")
     p = env["props"].propose("patch", "alpha/SKILL.md", body, author="alice")
     assert "检查输入并记录" in env["props"].diff(p["id"])
+
+
+def test_install_refuses_pinned_skill(env):
+    original = write_skill(env["skills"], "alpha").read_text(encoding="utf-8")
+    env["ops"].pin("alpha")
+    body = GOOD.format(name="alpha").replace("1. 检查输入", "1. 检查输入并记录")
+    p = env["props"].propose("patch", "alpha/SKILL.md", body, author="alice")
+    env["props"].verify(p["id"], reviewer="bob", verdict="pass", note="ok")
+    env["props"].approve(p["id"], approver="user")
+    with pytest.raises(ConflictError):
+        env["props"].install(p["id"])
+    # File untouched and proposal still approved, so unpinning unblocks it.
+    assert (env["skills"] / "alpha" / "SKILL.md").read_text(encoding="utf-8") == original
+    assert env["props"].get(p["id"])["status"] == "approved"
+    env["ops"].pin("alpha", pinned=False)
+    assert env["props"].install(p["id"])["status"] == "installed"
+
+
+def test_install_refuses_frontmatter_pinned_skill(env):
+    pinned_body = GOOD.format(name="alpha").replace(
+        "license: MIT", "license: MIT\npinned: true"
+    )
+    write_skill(env["skills"], "alpha", body=pinned_body)
+    body = GOOD.format(name="alpha").replace("1. 检查输入", "1. 检查输入并记录")
+    p = env["props"].propose("patch", "alpha/SKILL.md", body, author="alice")
+    env["props"].verify(p["id"], reviewer="bob", verdict="pass", note="ok")
+    env["props"].approve(p["id"], approver="user")
+    with pytest.raises(ConflictError):
+        env["props"].install(p["id"])
+    assert (env["skills"] / "alpha" / "SKILL.md").read_text(encoding="utf-8") == pinned_body
