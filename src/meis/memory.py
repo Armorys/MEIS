@@ -270,17 +270,23 @@ class Memory:
     def restore(self, mid: int) -> dict:
         s = self.store
         with s.write_tx() as c:
-            row = c.execute("SELECT status FROM memories WHERE id=?", (mid,)).fetchone()
+            row = c.execute(
+                "SELECT status,superseded_by FROM memories WHERE id=?", (mid,)
+            ).fetchone()
             if row is None:
                 raise NotFoundError(f"记忆 #{mid} 不存在")
             if row["status"] != "trashed":
                 raise ConflictError(f"记忆 #{mid} 不在垃圾桶")
+            # A memory that was superseded before it was trashed goes back to
+            # superseded, not active: restoring it as active would leave two
+            # active heads in the same chain and search would return both.
+            status = "superseded" if row["superseded_by"] else "active"
             c.execute(
-                "UPDATE memories SET status='active',trashed_at=NULL,updated_at=? WHERE id=?",
-                (now_iso(), mid),
+                "UPDATE memories SET status=?,trashed_at=NULL,updated_at=? WHERE id=?",
+                (status, now_iso(), mid),
             )
-            s.log(c, self.actor, "memory.restore", str(mid), {})
-        return {"id": mid, "status": "active"}
+            s.log(c, self.actor, "memory.restore", str(mid), {"status": status})
+        return {"id": mid, "status": status}
 
     def purge(self, mid: int, *, confirm: str) -> dict:
         """True erasure. Requires confirm == f'PURGE-{mid}'. Ledger keeps only the hash."""
