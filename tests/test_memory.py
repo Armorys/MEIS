@@ -64,6 +64,17 @@ def test_history_chain(env):
     assert [c["id"] for c in chain] == [b["id"], a["id"]]
 
 
+def test_restore_superseded_memory_stays_superseded(env):
+    old = env["mem"].add("信息", "用户早上喜欢喝茶")
+    new = env["mem"].add("信息", "用户早上喜欢喝咖啡", supersedes=old["id"])
+    env["mem"].trash(old["id"])
+    result = env["mem"].restore(old["id"])
+    assert result["status"] == "superseded"
+    assert env["mem"].get(old["id"])["status"] == "superseded"
+    assert env["mem"].get(new["id"])["status"] == "active"
+    assert [r["id"] for r in env["mem"].search("用户早上喜欢")] == [new["id"]]
+
+
 def test_trash_restore_purge(env):
     m = env["mem"].add("信息", "一条临时信息待清理")
     env["mem"].trash(m["id"])
