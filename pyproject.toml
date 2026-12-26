@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "meis"
-version = "1.0.0"
+version = "1.0.1"
 description = "MEIS — Muse Evolution Intelligence System: auditable memory, skill proposals, and self-improvement for personal AI agents"
 readme = "README.md"
 license = { text = "MIT" }

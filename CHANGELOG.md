@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.0.1 — 社区修复
+
+感谢 @iglm 贡献本版两个修复：
+
+- **记忆**：被取代的旧记忆从垃圾桶恢复后保持 superseded，不再错误变回
+  active 与新记忆双活、搜索双返回（PR #2）；恢复日志同时记录结果状态。
+- **提案**：`install` 拒绝覆盖 pinned 技能，与 curation 使用同一套 pin
+  判断、写入前拦截（PR #1）。
+
+无破坏性变更。一处行为说明：对曾被取代的记忆，「恢复」不再等于变回
+active——这正是上述 bug 修复本身。
+
 ## v1.0.0 — 首次发布
 
 MEIS（Muse Evolution Intelligence System）首个公开版本。
@@ -17,4 +29,4 @@ MEIS（Muse Evolution Intelligence System）首个公开版本。
 - **安全与数据**：SQLite WAL、schema 版本与迁移、哈希链账本、凭据扫描与脱敏、
   权限控制、备份校验和、doctor 健康检查；数据只存本地，无遥测。
 - **安装**：备份优先安装器、标记段合并、同名冲突保留用户版、卸载保留数据；
-  中英日文档；10 个自带技能；零运行时依赖（纯 Python 标准库）。
+  中英双语文档；10 个自带技能；零运行时依赖（纯 Python 标准库）。
